@@ -1,0 +1,19 @@
+backstage:
+  backstage:
+    appConfig:
+      app:
+        baseUrl: https://backstage.127-0-0-1.nip.io
+      backend:
+        baseUrl: https://backstage.127-0-0-1.nip.io
+        cors:
+          origin: https://backstage.127-0-0-1.nip.io
+
+  ingress:
+    enabled: true
+    className: nginx # altere para cloud-provider-kind se for a classe que você está usando
+    host: backstage.127-0-0-1.nip.io
+    annotations:
+      cert-manager.io/cluster-issuer: "local-ca-issuer"
+    tls:
+      enabled: true
+      secretName: backstage-tls

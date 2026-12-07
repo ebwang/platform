@@ -1,0 +1,9 @@
+apiVersion: v2
+name: backstage-platform
+description: Chart Helm wrapper para deploy do Backstage no Kind
+type: application
+version: 0.1.0
+dependencies:
+  - name: backstage
+    version: "2.0.0" # ou a versão mais recente do chart oficial
+    repository: "https://backstage.github.io/charts"
