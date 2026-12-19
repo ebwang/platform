@@ -1,0 +1,74 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: lab-dns-config
+  namespace: kube-system
+data:
+  Corefile: |
+    lab.internal:53 {
+        errors
+        log
+        hosts {
+            10.50.0.201 argocd.lab.internal
+            10.50.0.200 traefik.lab.internal
+        }
+    }
+    .:53 {
+        forward . 8.8.8.8 1.1.1.1
+        cache 30
+    }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lab-dns
+  namespace: kube-system
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: lab-dns
+  template:
+    metadata:
+      labels:
+        app: lab-dns
+    spec:
+      containers:
+        - name: coredns
+          image: coredns/coredns:1.11.3
+          args:
+            - "-conf"
+            - "/etc/coredns/Corefile"
+          volumeMounts:
+            - name: config-volume
+              mountPath: /etc/coredns
+          ports:
+            - containerPort: 53
+              protocol: UDP
+            - containerPort: 53
+              protocol: TCP
+      volumes:
+        - name: config-volume
+          configMap:
+            name: lab-dns-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: lab-dns
+  namespace: kube-system
+  annotations:
+    metallb.universe.tf/loadBalancerIPs: 10.50.0.250
+spec:
+  type: LoadBalancer
+  selector:
+    app: lab-dns
+  ports:
+    - name: dns-udp
+      port: 53
+      targetPort: 53
+      protocol: UDP
+    - name: dns-tcp
+      port: 53
+      targetPort: 53
+      protocol: TCP

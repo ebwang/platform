@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: lab-dns
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/<SEU_USUARIO>/gitops-lab.git
+    targetRevision: main
+    path: infrastructure/dns
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: kube-system
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
