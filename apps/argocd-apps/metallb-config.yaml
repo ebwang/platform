@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/<SEU_USUARIO>/gitops-lab.git
+    repoURL: https://github.com/ebwang/platform.git
     targetRevision: main
     path: infrastructure/metallb
   destination:
