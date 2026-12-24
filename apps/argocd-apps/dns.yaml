@@ -8,7 +8,7 @@ spec:
   source:
     repoURL: https://github.com/ebwang/platform.git
     targetRevision: main
-    path: infraestructure/dns
+    path: infrastructure/dns
   destination:
     server: https://kubernetes.default.svc
     namespace: kube-system

@@ -8,7 +8,7 @@ spec:
   source:
     repoURL: https://github.com/ebwang/platform.git
     targetRevision: main
-    path: infraestructure/metallb
+    path: infrastructure/metallb
   destination:
     server: https://kubernetes.default.svc
     namespace: metallb-system
