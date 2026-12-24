@@ -1,0 +1,17 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: argocd-server-tls
+  namespace: argocd
+spec:
+  secretName: argocd-server-tls
+  commonName: argocd.lab.internal
+  dnsNames:
+    - argocd.lab.internal
+  ipAddresses:
+    - 10.50.0.201
+  duration: 8760h
+  renewBefore: 720h
+  issuerRef:
+    name: lab-ca-issuer
+    kind: ClusterIssuer
