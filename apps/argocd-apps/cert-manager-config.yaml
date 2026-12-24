@@ -10,7 +10,7 @@ spec:
   source:
     repoURL: https://github.com/ebwang/platform.git
     targetRevision: main
-    path: infrastructure/cert-manager-config
+    path: infraestructure/cert-manager-config
   destination:
     server: https://kubernetes.default.svc
     namespace: cert-manager
