@@ -11,6 +11,7 @@ data:
         hosts {
             10.50.0.201 argocd.lab.internal
             10.50.0.200 traefik.lab.internal
+            10.50.0.202 auth.lab.internal
         }
     }
     .:53 {
