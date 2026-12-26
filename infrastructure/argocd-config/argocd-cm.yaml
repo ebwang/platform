@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-cm
+  namespace: argocd
+  labels:
+    app.kubernetes.io/name: argocd-cm
+    app.kubernetes.io/part-of: argocd
+data:
+  url: https://argocd.lab.internal
+  oidc.config: |
+    name: Keycloak
+    issuer: https://auth.lab.internal/realms/lab-internal
+    clientID: argocd
+    clientSecret: $oidc.keycloak.clientSecret
+    requestedScopes: ["openid", "profile", "email", "groups"]
+    rootCA: |
+      -----BEGIN CERTIFICATE-----
+      MIIBdTCCARqgAwIBAgIQDQQC+eEYcAt63+3FgGDfiDAKBggqhkjOPQQDAjAaMRgw
+      FgYDVQQDEw9sYWItaW50ZXJuYWwtY2EwHhcNMjYxMjI0MjAyNjE5WhcNMjcwMzI0
+      MjAyNjE5WjAaMRgwFgYDVQQDEw9sYWItaW50ZXJuYWwtY2EwWTATBgcqhkjOPQIB
+      BggqhkjOPQMBBwNCAARfp0m95CKU0PaU79XdXm8RAS0zBYWAVmkag+/p5MvYbajG
+      3V+R7HMyk0Bm1F5a2hGYRTc7PPfTqXuA6TCaWQggo0IwQDAOBgNVHQ8BAf8EBAMC
+      AqQwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQU0Ao+dehc3+hoBfX/4HCO7q0a
+      ZRkwCgYIKoZIzj0EAwIDSQAwRgIhAPN1ZC1wByQ8KiJI3VlR9NO/8gBXPsy+jwH1
+      ZqO1oewmAiEAmxGICmsvoC6cnNJShpIycD0GWYu37NYDJ6Y/tZd/zpk= 
+      -----END CERTIFICATE-----
