@@ -9,4 +9,4 @@ metadata:
 data:
   policy.default: ""
   policy.csv: |
-    g, platform-admins, role:admin
+    g, argocd-admins, role:admin
