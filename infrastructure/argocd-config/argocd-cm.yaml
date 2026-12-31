@@ -13,7 +13,7 @@ data:
     issuer: https://auth.lab.internal/realms/lab-internal
     clientID: argocd
     clientSecret: $oidc.keycloak.clientSecret
-    requestedScopes: ["openid", "profile", "email", "groups"]
+    requestedScopes: ["openid", "profile", "email" ]
     rootCA: |
       -----BEGIN CERTIFICATE-----
       MIIBdTCCARqgAwIBAgIQDQQC+eEYcAt63+3FgGDfiDAKBggqhkjOPQQDAjAaMRgw
